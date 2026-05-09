@@ -1,0 +1,12 @@
+[
+  {
+    "label": "POST /wallet/deposit",
+    "method": "POST",
+    "url": "http://placeholder/wallet/deposit",
+    "headers": {
+      "Content-Type": "application/json",
+      "Idempotency-Key": "captured-deposit-1"
+    },
+    "body": { "user_id": "demo_user", "amount": "100" }
+  }
+]

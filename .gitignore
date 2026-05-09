@@ -3,3 +3,18 @@ smc_bot.py
 *.backup_*
 sync_log.txt
 deploy_log.txt
+
+# testing-toolkit
+testing-toolkit/.venv/
+testing-toolkit/.pytest_cache/
+testing-toolkit/**/__pycache__/
+testing-toolkit/**/*.egg-info/
+testing-toolkit/.demo.pid
+testing-toolkit/*.db
+testing-toolkit/*.db-shm
+testing-toolkit/*.db-wal
+testing-toolkit/**/*.db
+testing-toolkit/**/*.db-shm
+testing-toolkit/**/*.db-wal
+testing-toolkit/mobile/maestro/config.env
+testing-toolkit/mobile/maestro/reports/

@@ -1,0 +1,17 @@
+appId: ${BUNDLE_ID}
+name: Deposit happy path
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_WALLET}
+- copyTextFrom: ${SEL_BALANCE_LABEL}    # capture pre-balance into clipboard
+- evalScript: ${output.balanceBefore = maestro.copiedText}
+- tapOn: ${SEL_DEPOSIT_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- inputText: "100"
+- tapOn: ${SEL_CONFIRM_BTN}
+- assertVisible:
+    text: "(?i)success|complete|deposited"
+- tapOn: ${SEL_TAB_WALLET}
+- copyTextFrom: ${SEL_BALANCE_LABEL}
+- evalScript: ${output.balanceAfter = maestro.copiedText}
+# Manual verification: balanceAfter should equal balanceBefore + 100

@@ -1,0 +1,18 @@
+appId: ${BUNDLE_ID}
+name: Withdraw more than balance
+# Goal: server must refuse with a clear error, wallet untouched.
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_WALLET}
+- copyTextFrom: ${SEL_BALANCE_LABEL}
+- evalScript: ${output.balanceBefore = maestro.copiedText}
+- tapOn: ${SEL_WITHDRAW_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- inputText: "999999999"
+- tapOn: ${SEL_CONFIRM_BTN}
+- assertVisible:
+    text: "(?i)insufficient|not enough|exceed"
+- tapOn: ${SEL_TAB_WALLET}
+- copyTextFrom: ${SEL_BALANCE_LABEL}
+- evalScript: ${output.balanceAfter = maestro.copiedText}
+# Manual: balanceAfter == balanceBefore (no debit).

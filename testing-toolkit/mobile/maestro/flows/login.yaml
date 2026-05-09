@@ -1,0 +1,11 @@
+appId: ${BUNDLE_ID}
+name: Login as user A
+---
+- launchApp:
+    clearState: true
+- tapOn: ${SEL_LOGIN_EMAIL}
+- inputText: ${TEST_USER_A_EMAIL}
+- tapOn: ${SEL_LOGIN_PIN}
+- inputText: ${TEST_USER_A_PIN}
+- tapOn: ${SEL_LOGIN_SUBMIT}
+- assertVisible: ${SEL_TAB_WALLET}

@@ -1,0 +1,41 @@
+appId: ${BUNDLE_ID}
+name: Decimal edge inputs in deposit field
+# Goal: feed the amount input pathological strings; confirm the app rejects
+# them client-side OR the server returns a clean 4xx. No silent acceptance.
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_WALLET}
+- tapOn: ${SEL_DEPOSIT_BTN}
+
+# tiny amount — should be accepted exactly
+- tapOn: ${SEL_AMOUNT_INPUT}
+- eraseText
+- inputText: "0.0000001"
+- tapOn: ${SEL_CONFIRM_BTN}
+- waitForAnimationToEnd: { timeout: 5000 }
+
+# locale separator — should be rejected with a clear error, NOT silently coerced
+- tapOn: ${SEL_DEPOSIT_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- eraseText
+- inputText: "1,5"
+- tapOn: ${SEL_CONFIRM_BTN}
+- assertVisible:
+    text: "(?i)invalid|format|error"
+
+# leading zeros — accept-or-reject, never crash
+- tapOn: ${SEL_DEPOSIT_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- eraseText
+- inputText: "001.5"
+- tapOn: ${SEL_CONFIRM_BTN}
+- waitForAnimationToEnd: { timeout: 5000 }
+
+# negative — must reject
+- tapOn: ${SEL_DEPOSIT_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- eraseText
+- inputText: "-1"
+- tapOn: ${SEL_CONFIRM_BTN}
+- assertVisible:
+    text: "(?i)invalid|positive|error"

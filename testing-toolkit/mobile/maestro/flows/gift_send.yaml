@@ -1,0 +1,12 @@
+appId: ${BUNDLE_ID}
+name: Gift send happy path
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_GIFT}
+- tapOn: ${SEL_GIFT_RECIPIENT_INPUT}
+- inputText: ${TEST_USER_B_EMAIL}
+- tapOn: ${SEL_GIFT_GRAMS_INPUT}
+- inputText: "0.5"
+- tapOn: ${SEL_GIFT_SEND_BTN}
+- assertVisible:
+    text: "(?i)sent|gift complete"

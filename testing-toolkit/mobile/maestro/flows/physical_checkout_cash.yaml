@@ -1,0 +1,12 @@
+appId: ${BUNDLE_ID}
+name: Physical gold checkout — pay with cash
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_WALLET}
+- tapOn: ${SEL_CHECKOUT_BTN}
+- tapOn: ${SEL_CHECKOUT_CASH_TOGGLE}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- inputText: "1"
+- tapOn: ${SEL_CONFIRM_BTN}
+- assertVisible:
+    text: "(?i)booked|complete|reserved"

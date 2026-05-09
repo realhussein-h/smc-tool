@@ -1,0 +1,11 @@
+appId: ${BUNDLE_ID}
+name: Market sell at current rate
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_TRADE}
+- tapOn: ${SEL_SELL_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- inputText: "0.1"
+- tapOn: ${SEL_CONFIRM_BTN}
+- assertVisible:
+    text: "(?i)filled|complete|success"

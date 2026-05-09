@@ -1,0 +1,22 @@
+appId: ${BUNDLE_ID}
+name: Deposit double-tap (race)
+# Goal: tap Confirm twice as fast as Maestro can. The deposit must land
+# exactly once. If the wallet shows +200, you have a duplicate-transaction bug.
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_WALLET}
+- copyTextFrom: ${SEL_BALANCE_LABEL}
+- evalScript: ${output.balanceBefore = maestro.copiedText}
+- tapOn: ${SEL_DEPOSIT_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- inputText: "100"
+# Two confirm taps with no delay. Maestro fires them as fast as adb/idb allow.
+- tapOn: ${SEL_CONFIRM_BTN}
+- tapOn:
+    point: ${SEL_CONFIRM_BTN}      # second tap to the same coords
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: ${SEL_TAB_WALLET}
+- copyTextFrom: ${SEL_BALANCE_LABEL}
+- evalScript: ${output.balanceAfter = maestro.copiedText}
+# Manual: balanceAfter MUST equal balanceBefore + 100 (not +200).

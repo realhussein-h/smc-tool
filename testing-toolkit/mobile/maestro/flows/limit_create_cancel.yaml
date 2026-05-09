@@ -1,0 +1,17 @@
+appId: ${BUNDLE_ID}
+name: Create limit order then cancel
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_TRADE}
+- tapOn: ${SEL_LIMIT_TOGGLE}
+- tapOn: ${SEL_BUY_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- inputText: "1"
+- tapOn: ${SEL_LIMIT_PRICE_INPUT}
+- inputText: "1"        # absurdly low so it sits open
+- tapOn: ${SEL_PLACE_ORDER_BTN}
+- assertVisible:
+    text: "(?i)open|placed"
+- tapOn: ${SEL_CANCEL_ORDER_BTN}
+- assertVisible:
+    text: "(?i)cancel"

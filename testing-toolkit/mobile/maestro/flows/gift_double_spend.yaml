@@ -1,0 +1,21 @@
+appId: ${BUNDLE_ID}
+name: Gift then immediate sell of same amount
+# Goal: send a gift of X grams, then BEFORE the gift is settled try to sell X
+# grams. Server must refuse the sell — sender's gold is committed to the gift.
+---
+- runFlow: login.yaml
+- tapOn: ${SEL_TAB_GIFT}
+- tapOn: ${SEL_GIFT_RECIPIENT_INPUT}
+- inputText: ${TEST_USER_B_EMAIL}
+- tapOn: ${SEL_GIFT_GRAMS_INPUT}
+- inputText: "0.5"
+- tapOn: ${SEL_GIFT_SEND_BTN}
+# Don't wait for confirmation — race straight to the sell screen.
+- tapOn: ${SEL_TAB_TRADE}
+- tapOn: ${SEL_SELL_BTN}
+- tapOn: ${SEL_AMOUNT_INPUT}
+- inputText: "0.5"
+- tapOn: ${SEL_CONFIRM_BTN}
+# Outcome to record manually:
+#   PASS: sell rejected with insufficient-gold OR pending-gift error.
+#   FAIL: both gift and sell complete — double-spend.
